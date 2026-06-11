@@ -12,7 +12,7 @@ export const SubmitButton = () => {
 
     const handleSubmit = async () => {
         try {
-            const response = await fetch('http://localhost:8000/pipelines/parse', {
+            const response = await fetch('/pipelines/parse', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -22,13 +22,13 @@ export const SubmitButton = () => {
 
             if (response.ok) {
                 const data = await response.json();
-                alert(`Pipeline Analysis\n-----------------\nNumber of Nodes: ${data.num_nodes}\nNumber of Edges: ${data.num_edges}\nIs DAG: ${data.is_dag}`);
+                alert(`Pipeline analysis:\n• Nodes: ${data.num_nodes}\n• Edges: ${data.num_edges}\n• DAG: ${data.is_dag ? 'Yes' : 'No'}`);
             } else {
-                alert(`Error: ${response.statusText}`);
+                alert(`Backend error: ${response.statusText}`);
             }
         } catch (error) {
             console.error('Submission failed:', error);
-            alert(`Error: Could not connect to backend`);
+            alert('Unable to reach the backend. Please make sure the backend server is running.');
         }
     };
 
