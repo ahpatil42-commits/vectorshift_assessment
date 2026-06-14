@@ -1,13 +1,14 @@
 // textNode.js
 
 import { useState, useRef, useEffect } from 'react';
-import { Position } from 'reactflow';
+import { Position, useUpdateNodeInternals } from 'reactflow';
 import { BaseNode } from './BaseNode';
 
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || '{{input}}');
   const [variables, setVariables] = useState([]);
   const textareaRef = useRef(null);
+  const updateNodeInternals = useUpdateNodeInternals();
 
   // Parse variables from text
   useEffect(() => {
@@ -19,6 +20,11 @@ export const TextNode = ({ id, data }) => {
     }
     setVariables(Array.from(foundVariables));
   }, [currText]);
+
+  // Trigger React Flow to update internals when variables change
+  useEffect(() => {
+    updateNodeInternals(id);
+  }, [variables, id, updateNodeInternals]);
 
   // Adjust textarea size dynamically
   useEffect(() => {
